@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "sdd": {
+      "commit": "fd76788e09f02d3fdf63d0786d1b3a7536216076",
+      "computedHash": "9487ed12ed8c333da013f637cbb3df3220b38fc11c54bc791fa325813772305c",
+      "skillPath": "skills/sdd/SKILL.md",
+      "source": "NicolasMilliard/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
