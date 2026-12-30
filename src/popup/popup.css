@@ -136,7 +136,8 @@ svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-[dir='rtl'] #back svg {
+[dir='rtl'] #back svg,
+[dir='rtl'] .directional {
   transform: scaleX(-1);
 }
 .row,
@@ -155,6 +156,31 @@ a {
 a:hover,
 button:hover {
   background: var(--color-panel-secondary);
+}
+.row {
+  display: grid;
+  user-select: none;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.625rem;
+  font-weight: 400;
+}
+.row-icon {
+  fill: currentColor;
+  stroke: none;
+}
+.channel-option {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 210ms var(--snap),
+    opacity 150ms;
+}
+.channel-option[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.channel-option > div {
+  overflow: hidden;
 }
 .nested {
   padding-inline-start: 1.5rem;
@@ -256,12 +282,28 @@ label[for='language'] {
   color: var(--color-accent-foreground);
 }
 label[for='language'],
-select {
+.language-field {
   margin-inline: 0.5rem;
 }
+.language-field {
+  --field-inset: 0.5rem;
+  position: relative;
+}
+.language-field svg {
+  position: absolute;
+  inset-inline-end: calc(var(--field-inset) + 1px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.75rem;
+  height: 0.5rem;
+  pointer-events: none;
+}
 select {
-  width: calc(100% - 1rem);
-  padding: 0.5rem;
+  display: block;
+  appearance: none;
+  width: 100%;
+  padding: 0.5rem var(--field-inset);
+  padding-inline-end: 2rem;
   border: 1px solid var(--color-border);
   background: var(--color-panel);
   border-radius: 0.5rem;
@@ -280,8 +322,10 @@ footer {
   border-top: 1px solid var(--color-border);
 }
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::after {
+  .screen,
+  .channel-option,
+  .track,
+  .track::after {
     transition: none;
   }
 }

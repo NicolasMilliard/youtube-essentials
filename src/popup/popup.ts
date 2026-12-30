@@ -49,12 +49,17 @@ async function init() {
     hideShoppingCards: 'hide-shopping-cards',
   } satisfies Record<Exclude<keyof Settings, 'theme' | 'language'>, string>;
   const channelToggle = element<HTMLInputElement>(toggles.allowShortsOnChannels);
-  channelToggle.disabled = !settings.hideShorts;
+  const channelOption = element('channel-option');
+  function showChannelOption(show: boolean) {
+    channelOption.inert = !show;
+    channelToggle.disabled = !show;
+  }
+  showChannelOption(settings.hideShorts);
   for (const key of Object.keys(toggles) as (keyof typeof toggles)[]) {
     const input = element<HTMLInputElement>(toggles[key]);
     input.checked = settings[key];
     input.addEventListener('change', async () => {
-      if (key === 'hideShorts') channelToggle.disabled = !input.checked;
+      if (key === 'hideShorts') showChannelOption(input.checked);
       await setSetting(key, input.checked);
     });
   }

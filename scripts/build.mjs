@@ -34,6 +34,7 @@ async function writeManifest(manifest) {
 }
 
 const staticFiles = [
+  ['src/popup/icons.svg', 'popup/icons.svg'],
   ['src/popup/popup.html', 'popup/popup.html'],
   ['src/popup/popup.css', 'popup/popup.css'],
   ['src/content/content.css', 'content/content.css'],

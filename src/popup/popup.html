@@ -22,6 +22,7 @@
         </header>
         <h2 data-text="browsing">Browsing</h2>
         <label class="row">
+          <svg class="row-icon" aria-hidden="true"><use href="./icons.svg#youtube-logo" /></svg>
           <span>
             <span id="hide-shorts-label" data-text="shorts">Hide Shorts</span>
           </span>
@@ -33,19 +34,29 @@
           />
           <span class="track" aria-hidden="true"> </span>
         </label>
-        <label class="row nested">
-          <span>
-            <span id="allow-shorts-on-channels-label" data-text="allow">Keep on channel pages</span>
-          </span>
-          <input
-            id="allow-shorts-on-channels"
-            type="checkbox"
-            role="switch"
-            aria-labelledby="allow-shorts-on-channels-label"
-          />
-          <span class="track" aria-hidden="true"> </span>
-        </label>
+        <div id="channel-option" class="channel-option">
+          <div>
+            <label class="row nested">
+              <svg class="row-icon directional" aria-hidden="true">
+                <use href="./icons.svg#arrow-elbow-down-right" />
+              </svg>
+              <span>
+                <span id="allow-shorts-on-channels-label" data-text="allow"
+                  >Keep on channel pages</span
+                >
+              </span>
+              <input
+                id="allow-shorts-on-channels"
+                type="checkbox"
+                role="switch"
+                aria-labelledby="allow-shorts-on-channels-label"
+              />
+              <span class="track" aria-hidden="true"> </span>
+            </label>
+          </div>
+        </div>
         <label class="row">
+          <svg class="row-icon" aria-hidden="true"><use href="./icons.svg#game-controller" /></svg>
           <span>
             <span id="hide-playables-label" data-text="games">Hide Playables</span>
           </span>
@@ -58,6 +69,7 @@
           <span class="track" aria-hidden="true"> </span>
         </label>
         <label class="row">
+          <svg class="row-icon" aria-hidden="true"><use href="./icons.svg#star" /></svg>
           <span>
             <span id="hide-yt-featured-label" data-text="promo">Hide featured content</span>
           </span>
@@ -70,6 +82,7 @@
           <span class="track" aria-hidden="true"> </span>
         </label>
         <label class="row">
+          <svg class="row-icon" aria-hidden="true"><use href="./icons.svg#stack" /></svg>
           <span>
             <span id="redirect-home-label" data-text="subscriptions"
               >Open Subscriptions by default</span
@@ -85,6 +98,9 @@
         </label>
         <h2 data-text="watching">Watching</h2>
         <label class="row">
+          <svg class="row-icon directional" aria-hidden="true">
+            <use href="./icons.svg#sidebar-simple" />
+          </svg>
           <span>
             <span id="quiet-watch-label">Quiet watch</span>
             <small id="quiet-hint" data-text="quietHint"
@@ -101,6 +117,7 @@
           <span class="track" aria-hidden="true"> </span>
         </label>
         <label class="row">
+          <svg class="row-icon" aria-hidden="true"><use href="./icons.svg#shopping-bag" /></svg>
           <span>
             <span id="hide-shopping-cards-label" data-text="shopping">Hide Shopping cards</span>
           </span>
@@ -160,9 +177,11 @@
           </div>
         </fieldset>
         <label for="language" data-text="language">Language</label>
-        <select id="language">
-          <option value="system" data-text="systemDefault">System default</option>
-        </select>
+        <div class="language-field">
+          <select id="language">
+            <option value="system" data-text="systemDefault">System default</option></select
+          ><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
+        </div>
         <h2 data-text="about">About</h2>
         <a
           id="website"
