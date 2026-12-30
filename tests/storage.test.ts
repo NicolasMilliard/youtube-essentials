@@ -16,8 +16,10 @@ function createStorage(initial: Record<string, unknown> = {}) {
 
   return {
     local: {
-      async get() {
-        return { ...values };
+      async get(keys: string[]) {
+        return Object.fromEntries(
+          keys.filter((key) => Object.hasOwn(values, key)).map((key) => [key, values[key]]),
+        );
       },
       async set(items: Record<string, unknown>) {
         Object.assign(values, items);
@@ -53,12 +55,14 @@ test.each(['chrome', 'firefox'] as const)(
   async (name) => {
     const { DEFAULT_SETTINGS, getSettings, setSetting } = loadSettings(name, createStorage());
 
+    expect(DEFAULT_SETTINGS.hideShoppingCards).toBe(false);
     expect(await getSettings()).toEqual(DEFAULT_SETTINGS);
 
     await setSetting('hideShorts', false);
     await setSetting('quietWatch', true);
     await setSetting('redirectHome', true);
     await setSetting('theme', 'dark');
+    await setSetting('language', 'pt-PT');
 
     expect(await getSettings()).toEqual({
       ...DEFAULT_SETTINGS,
@@ -66,6 +70,7 @@ test.each(['chrome', 'firefox'] as const)(
       quietWatch: true,
       redirectHome: true,
       theme: 'dark',
+      language: 'pt-PT',
     });
   },
 );
@@ -75,7 +80,12 @@ test.each(['chrome', 'firefox'] as const)(
   async (name) => {
     const { DEFAULT_SETTINGS, getSettings } = loadSettings(
       name,
-      createStorage({ hideShorts: false, theme: 'invalid', quietWatch: 'true' }),
+      createStorage({
+        hideShorts: false,
+        theme: 'invalid',
+        language: 'invalid',
+        quietWatch: 'true',
+      }),
     );
 
     expect(await getSettings()).toEqual({ ...DEFAULT_SETTINGS, hideShorts: false });
@@ -96,3 +106,23 @@ test.each(['chrome', 'firefox'] as const)('%s propagates storage failures', asyn
   await expect(getSettings()).rejects.toThrow('Read failed');
   await expect(setSetting('theme', 'dark')).rejects.toThrow('Write failed');
 });
+
+test.each(['chrome', 'firefox'] as const)(
+  '%s upgrades legacy settings and persists Shopping independently of Quiet watch',
+  async (name) => {
+    const legacy = { quietWatch: true, hideShorts: false, theme: 'dark' } as const;
+    const storage = createStorage(legacy);
+    const { DEFAULT_SETTINGS, getSettings, setSetting } = loadSettings(name, storage);
+    const expected = { ...DEFAULT_SETTINGS, ...legacy, hideShoppingCards: false };
+    expect(await getSettings()).toEqual(expected);
+
+    await setSetting('hideShoppingCards', true);
+    expect(await loadSettings(name, storage).getSettings()).toEqual({
+      ...expected,
+      hideShoppingCards: true,
+    });
+
+    await setSetting('hideShoppingCards', false);
+    expect(await loadSettings(name, storage).getSettings()).toEqual(expected);
+  },
+);

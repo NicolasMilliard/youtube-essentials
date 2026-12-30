@@ -1,94 +1,104 @@
-import { getSettings, setSetting, type Theme } from '../storage';
+import { getVersion } from '../extension';
+import { isLocale, languageNames, resolveLanguage, type Language } from '../language';
+import { getSettings, setSetting, type Settings, type Theme } from '../storage';
+import { messages } from './messages';
 
-const themeInputs = document.querySelectorAll<HTMLInputElement>('input[name="theme"]');
-
-function applyTheme(theme: Theme): void {
-  if (theme === 'system') {
-    delete document.documentElement.dataset.theme;
-    return;
-  }
-
-  document.documentElement.dataset.theme = theme;
+function element<T extends HTMLElement>(id: string): T {
+  const node = document.getElementById(id);
+  if (!node) throw new Error(`Missing popup element: ${id}`);
+  return node as T;
 }
 
-function setThemeControl(theme: Theme): void {
-  for (const input of themeInputs) {
-    input.checked = input.value === theme;
-  }
+const home = element('home-screen');
+const settingsScreen = element('settings-screen');
+const openButton = element('open-settings');
+const back = element('back');
+const languageSelect = element<HTMLSelectElement>('language');
+
+function showSettings(open: boolean) {
+  home.inert = open;
+  settingsScreen.inert = !open;
+  document.documentElement.classList.toggle('show-settings', open);
+  (open ? back : openButton).focus({ preventScroll: true });
 }
 
-function getRequiredElement<T extends Element>(selector: string): T {
-  const element = document.querySelector<T>(selector);
-
-  if (!element) {
-    throw new Error(`Element not found: ${selector}`);
+function applyLanguage(language: Language) {
+  const locale = resolveLanguage(language, navigator.languages);
+  const strings = messages[locale];
+  document.documentElement.lang = locale;
+  document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+  for (const node of document.querySelectorAll<HTMLElement>('[data-text], [data-label]')) {
+    const key = (node.dataset.text ?? node.dataset.label) as keyof typeof strings;
+    if (node.dataset.label) node.setAttribute('aria-label', strings[key]);
+    else node.textContent = strings[key];
   }
-
-  return element;
+  const path = locale === 'en' ? '/' : `/${locale.toLowerCase()}/`;
+  element<HTMLAnchorElement>('website').pathname = path;
+  element<HTMLAnchorElement>('privacy').pathname = path + 'privacy/';
 }
 
-const shortsToggle = getRequiredElement<HTMLInputElement>('#hide-shorts');
-const allowShortsOnChannelsToggle = getRequiredElement<HTMLInputElement>(
-  '#allow-shorts-on-channels',
-);
-
-const playablesToggle = getRequiredElement<HTMLInputElement>('#hide-playables');
-const ytFeaturedToggle = getRequiredElement<HTMLInputElement>('#hide-yt-featured');
-const quietWatchToggle = getRequiredElement<HTMLInputElement>('#quiet-watch');
-const redirectHomeToggle = getRequiredElement<HTMLInputElement>('#redirect-home');
-
-async function init(): Promise<void> {
+async function init() {
   const settings = await getSettings();
-
-  shortsToggle.checked = settings.hideShorts;
-  allowShortsOnChannelsToggle.checked = settings.allowShortsOnChannels;
-  allowShortsOnChannelsToggle.disabled = !settings.hideShorts;
-  playablesToggle.checked = settings.hidePlayables;
-  ytFeaturedToggle.checked = settings.hideYtFeatured;
-  quietWatchToggle.checked = settings.quietWatch;
-  redirectHomeToggle.checked = settings.redirectHome;
-
-  setThemeControl(settings.theme);
-  applyTheme(settings.theme);
-
-  for (const input of themeInputs) {
+  const toggles = {
+    hideShorts: 'hide-shorts',
+    allowShortsOnChannels: 'allow-shorts-on-channels',
+    hidePlayables: 'hide-playables',
+    hideYtFeatured: 'hide-yt-featured',
+    redirectHome: 'redirect-home',
+    quietWatch: 'quiet-watch',
+    hideShoppingCards: 'hide-shopping-cards',
+  } satisfies Record<Exclude<keyof Settings, 'theme' | 'language'>, string>;
+  const channelToggle = element<HTMLInputElement>(toggles.allowShortsOnChannels);
+  const channelOption = element('channel-option');
+  function showChannelOption(show: boolean) {
+    channelOption.inert = !show;
+    channelToggle.disabled = !show;
+  }
+  showChannelOption(settings.hideShorts);
+  for (const key of Object.keys(toggles) as (keyof typeof toggles)[]) {
+    const input = element<HTMLInputElement>(toggles[key]);
+    input.checked = settings[key];
     input.addEventListener('change', async () => {
-      if (!input.checked) {
-        return;
-      }
-
-      const theme = input.value as Theme;
-
-      applyTheme(theme);
-      await setSetting('theme', theme);
+      if (key === 'hideShorts') showChannelOption(input.checked);
+      await setSetting(key, input.checked);
     });
   }
+
+  document.documentElement.dataset.theme = settings.theme;
+  for (const input of document.querySelectorAll<HTMLInputElement>('input[name="theme"]')) {
+    input.checked = input.value === settings.theme;
+    input.addEventListener('change', async () => {
+      document.documentElement.dataset.theme = input.value;
+      await setSetting('theme', input.value as Theme);
+    });
+  }
+  for (const [code, name] of Object.entries(languageNames)) {
+    const option = new Option(name, code);
+    option.lang = code;
+    languageSelect.add(option);
+  }
+  languageSelect.value = settings.language;
+  applyLanguage(settings.language);
+  languageSelect.addEventListener('change', async () => {
+    const value = languageSelect.value;
+    if (value !== 'system' && !isLocale(value)) return;
+    applyLanguage(value);
+    await setSetting('language', value);
+  });
+  window.addEventListener('languagechange', () => {
+    if (languageSelect.value === 'system') applyLanguage('system');
+  });
+
+  element('version').textContent = getVersion();
+  openButton.addEventListener('click', () => showSettings(true));
+  back.addEventListener('click', () => showSettings(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !settingsScreen.inert && !event.defaultPrevented) {
+      event.preventDefault();
+      showSettings(false);
+    }
+  });
+  document.querySelector('main')!.inert = false;
 }
-
-shortsToggle.addEventListener('change', async () => {
-  await setSetting('hideShorts', shortsToggle.checked);
-
-  allowShortsOnChannelsToggle.disabled = !shortsToggle.checked;
-});
-
-allowShortsOnChannelsToggle.addEventListener('change', async () => {
-  await setSetting('allowShortsOnChannels', allowShortsOnChannelsToggle.checked);
-});
-
-playablesToggle.addEventListener('change', async () => {
-  await setSetting('hidePlayables', playablesToggle.checked);
-});
-
-ytFeaturedToggle.addEventListener('change', async () => {
-  await setSetting('hideYtFeatured', ytFeaturedToggle.checked);
-});
-
-quietWatchToggle.addEventListener('change', async () => {
-  await setSetting('quietWatch', quietWatchToggle.checked);
-});
-
-redirectHomeToggle.addEventListener('change', async () => {
-  await setSetting('redirectHome', redirectHomeToggle.checked);
-});
 
 void init();

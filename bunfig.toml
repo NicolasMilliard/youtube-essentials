@@ -1,0 +1,3 @@
+[install]
+# Wait seven days before resolving newly published npm versions.
+minimumReleaseAge = 604800
