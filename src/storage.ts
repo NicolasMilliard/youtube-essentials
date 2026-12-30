@@ -1,4 +1,5 @@
 import { extensionStorage } from './extension';
+import { isLocale, type Language } from './language';
 
 export type Theme = 'system' | 'light' | 'dark';
 
@@ -7,9 +8,11 @@ export type Settings = {
   allowShortsOnChannels: boolean;
   hidePlayables: boolean;
   hideYtFeatured: boolean;
+  hideShoppingCards: boolean;
   quietWatch: boolean;
   redirectHome: boolean;
   theme: Theme;
+  language: Language;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -17,9 +20,11 @@ export const DEFAULT_SETTINGS: Settings = {
   allowShortsOnChannels: true,
   hidePlayables: true,
   hideYtFeatured: true,
+  hideShoppingCards: false,
   quietWatch: false,
   redirectHome: false,
   theme: 'system',
+  language: 'system',
 };
 
 export async function getSettings(): Promise<Settings> {
@@ -28,9 +33,11 @@ export async function getSettings(): Promise<Settings> {
     'allowShortsOnChannels',
     'hidePlayables',
     'hideYtFeatured',
+    'hideShoppingCards',
     'quietWatch',
     'redirectHome',
     'theme',
+    'language',
   ]);
 
   const theme =
@@ -53,6 +60,10 @@ export async function getSettings(): Promise<Settings> {
       typeof stored.hideYtFeatured === 'boolean'
         ? stored.hideYtFeatured
         : DEFAULT_SETTINGS.hideYtFeatured,
+    hideShoppingCards:
+      typeof stored.hideShoppingCards === 'boolean'
+        ? stored.hideShoppingCards
+        : DEFAULT_SETTINGS.hideShoppingCards,
     quietWatch:
       typeof stored.quietWatch === 'boolean' ? stored.quietWatch : DEFAULT_SETTINGS.quietWatch,
     redirectHome:
@@ -60,6 +71,7 @@ export async function getSettings(): Promise<Settings> {
         ? stored.redirectHome
         : DEFAULT_SETTINGS.redirectHome,
     theme,
+    language: isLocale(stored.language) ? stored.language : DEFAULT_SETTINGS.language,
   };
 }
 

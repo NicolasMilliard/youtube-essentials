@@ -116,3 +116,10 @@ html[data-youtube-essentials-quiet-watch] ytd-watch-flexy #secondary,
 html[data-youtube-essentials-quiet-watch] ytd-watch-flexy #related {
   display: none !important;
 }
+
+/* Shopping cards in the player */
+
+html[data-youtube-essentials-hide-shopping-cards]
+  yt-shopping-timely-shelf-content-view-model.ytShoppingTimelyShelfContentViewModelPlayerHost {
+  display: none !important;
+}

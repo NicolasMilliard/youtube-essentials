@@ -5,161 +5,201 @@
     <link rel="stylesheet" href="./popup.css" />
     <title>YouTube Essentials</title>
   </head>
-
   <body>
-    <main class="popup">
-      <header class="popup__header">
-        <div>
+    <main class="popup" inert>
+      <section id="home-screen" class="screen">
+        <header>
+          <img src="../icons/icon-32.png" width="28" height="28" alt="" />
           <h1>YouTube Essentials</h1>
-          <p>YouTube, minus the noise.</p>
-        </div>
-
-        <fieldset class="theme-selector">
-          <legend class="sr-only">Popup theme</legend>
-
+          <button id="open-settings" aria-label="Settings" data-label="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="m9.5 3-.6 2.2-1.6.9-2.2-.6-2 3.5 1.6 1.6v2.8L3.1 15l2 3.5 2.2-.6 1.6.9.6 2.2h5l.6-2.2 1.6-.9 2.2.6 2-3.5-1.6-1.6v-2.8L20.9 9l-2-3.5-2.2.6-1.6-.9-.6-2.2z"
+              />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </header>
+        <h2 data-text="browsing">Browsing</h2>
+        <label class="row">
+          <span>
+            <span id="hide-shorts-label" data-text="shorts">Hide Shorts</span>
+          </span>
+          <input
+            id="hide-shorts"
+            type="checkbox"
+            role="switch"
+            aria-labelledby="hide-shorts-label"
+          />
+          <span class="track" aria-hidden="true"> </span>
+        </label>
+        <label class="row nested">
+          <span>
+            <span id="allow-shorts-on-channels-label" data-text="allow">Keep on channel pages</span>
+          </span>
+          <input
+            id="allow-shorts-on-channels"
+            type="checkbox"
+            role="switch"
+            aria-labelledby="allow-shorts-on-channels-label"
+          />
+          <span class="track" aria-hidden="true"> </span>
+        </label>
+        <label class="row">
+          <span>
+            <span id="hide-playables-label" data-text="games">Hide Playables</span>
+          </span>
+          <input
+            id="hide-playables"
+            type="checkbox"
+            role="switch"
+            aria-labelledby="hide-playables-label"
+          />
+          <span class="track" aria-hidden="true"> </span>
+        </label>
+        <label class="row">
+          <span>
+            <span id="hide-yt-featured-label" data-text="promo">Hide featured content</span>
+          </span>
+          <input
+            id="hide-yt-featured"
+            type="checkbox"
+            role="switch"
+            aria-labelledby="hide-yt-featured-label"
+          />
+          <span class="track" aria-hidden="true"> </span>
+        </label>
+        <label class="row">
+          <span>
+            <span id="redirect-home-label" data-text="subscriptions"
+              >Open Subscriptions by default</span
+            >
+          </span>
+          <input
+            id="redirect-home"
+            type="checkbox"
+            role="switch"
+            aria-labelledby="redirect-home-label"
+          />
+          <span class="track" aria-hidden="true"> </span>
+        </label>
+        <h2 data-text="watching">Watching</h2>
+        <label class="row">
+          <span>
+            <span id="quiet-watch-label">Quiet watch</span>
+            <small id="quiet-hint" data-text="quietHint"
+              >Hide the sidebar and recommendations.</small
+            >
+          </span>
+          <input
+            id="quiet-watch"
+            type="checkbox"
+            role="switch"
+            aria-labelledby="quiet-watch-label"
+            aria-describedby="quiet-hint"
+          />
+          <span class="track" aria-hidden="true"> </span>
+        </label>
+        <label class="row">
+          <span>
+            <span id="hide-shopping-cards-label" data-text="shopping">Hide Shopping cards</span>
+          </span>
+          <input
+            id="hide-shopping-cards"
+            type="checkbox"
+            role="switch"
+            aria-labelledby="hide-shopping-cards-label"
+          />
+          <span class="track" aria-hidden="true"> </span>
+        </label>
+      </section>
+      <section id="settings-screen" class="screen" inert>
+        <header>
+          <button id="back" aria-label="Back" data-label="back">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m11 5-7 7 7 7M4 12h16" />
+            </svg>
+          </button>
+          <h1 data-text="settings">Settings</h1>
+        </header>
+        <h2 data-text="appearance">Appearance</h2>
+        <fieldset>
+          <legend data-text="theme">Theme</legend>
           <div class="theme-options">
-            <label title="System theme">
-              <input type="radio" name="theme" value="system" aria-label="System theme" />
-              <span class="theme-option">
+            <label>
+              <input type="radio" name="theme" value="system" />
+              <span>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <rect x="3" y="4" width="18" height="13" rx="2"></rect>
                   <path d="M8 21h8M12 17v4"></path>
                 </svg>
+                <span data-text="system">System</span>
               </span>
             </label>
-
-            <label title="Light theme">
-              <input type="radio" name="theme" value="light" aria-label="Light theme" />
-              <span class="theme-option">
+            <label>
+              <input type="radio" name="theme" value="light" />
+              <span>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <circle cx="12" cy="12" r="3.5"></circle>
                   <path
                     d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
                   ></path>
                 </svg>
+                <span data-text="light">Light</span>
               </span>
             </label>
-
-            <label title="Dark theme">
-              <input type="radio" name="theme" value="dark" aria-label="Dark theme" />
-              <span class="theme-option">
+            <label>
+              <input type="radio" name="theme" value="dark" />
+              <span>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path d="M20.5 14.2A8.2 8.2 0 0 1 9.8 3.5a8.2 8.2 0 1 0 10.7 10.7Z"></path>
                 </svg>
+                <span data-text="dark">Dark</span>
               </span>
             </label>
           </div>
         </fieldset>
-      </header>
-
-      <section class="panel">
-        <div class="panel__header">
-          <h2>Content</h2>
-        </div>
-
-        <div class="setting-row">
-          <label class="setting-row__content" for="hide-shorts">
-            <span id="hide-shorts-label" class="setting-row__label">Hide Shorts</span>
-          </label>
-
-          <label class="switch">
-            <input id="hide-shorts" type="checkbox" aria-labelledby="hide-shorts-label" />
-            <span class="switch__control"></span>
-          </label>
-        </div>
-
-        <div class="setting-row setting-row--nested">
-          <label class="setting-row__content" for="allow-shorts-on-channels">
-            <span id="allow-shorts-on-channels-label" class="setting-row__label">
-              Allow on channels
-            </span>
-            <span id="allow-shorts-on-channels-description" class="setting-row__description">
-              Keep Shorts available on creator pages.
-            </span>
-          </label>
-
-          <label class="switch">
-            <input
-              id="allow-shorts-on-channels"
-              type="checkbox"
-              aria-labelledby="allow-shorts-on-channels-label"
-            />
-            <span class="switch__control"></span>
-          </label>
-        </div>
-
-        <div class="setting-row">
-          <label class="setting-row__content" for="hide-playables">
-            <span id="hide-playables-label" class="setting-row__label">Hide Playables</span>
-          </label>
-
-          <label class="switch">
-            <input id="hide-playables" type="checkbox" aria-labelledby="hide-playables-label" />
-            <span class="switch__control"></span>
-          </label>
-        </div>
-
-        <div class="setting-row">
-          <label class="setting-row__content" for="hide-yt-featured">
-            <span id="hide-yt-featured-label" class="setting-row__label"
-              >Hide YouTube featured</span
-            >
-          </label>
-
-          <label class="switch">
-            <input id="hide-yt-featured" type="checkbox" aria-labelledby="hide-yt-featured-label" />
-            <span class="switch__control"></span>
-          </label>
-        </div>
-
-        <div class="setting-row">
-          <label class="setting-row__content" for="quiet-watch">
-            <span id="quiet-watch-label" class="setting-row__label">Quiet watch</span>
-            <span id="quiet-watch-description" class="setting-row__description">
-              Hide the watch sidebar and recommendations.
-            </span>
-          </label>
-
-          <label class="switch">
-            <input
-              id="quiet-watch"
-              type="checkbox"
-              aria-labelledby="quiet-watch-label"
-              aria-describedby="quiet-watch-description"
-            />
-            <span class="switch__control"></span>
-          </label>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="panel__header">
-          <h2>Home</h2>
-        </div>
-
-        <div class="setting-row">
-          <label class="setting-row__content" for="redirect-home">
-            <span id="redirect-home-label" class="setting-row__label"
-              >Open Subscriptions by default</span
-            >
-            <span id="redirect-home-description" class="setting-row__description">
-              Open YouTube on your Subscriptions feed.
-            </span>
-          </label>
-
-          <label class="switch">
-            <input
-              id="redirect-home"
-              type="checkbox"
-              aria-labelledby="redirect-home-label"
-              aria-describedby="redirect-home-description"
-            />
-            <span class="switch__control"></span>
-          </label>
-        </div>
+        <label for="language" data-text="language">Language</label>
+        <select id="language">
+          <option value="system" data-text="systemDefault">System default</option>
+        </select>
+        <h2 data-text="about">About</h2>
+        <a
+          id="website"
+          href="https://youtube-essentials.milliard.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-text="website">Website</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          id="privacy"
+          href="https://youtube-essentials.milliard.dev/privacy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-text="privacy">Privacy</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          id="github"
+          href="https://github.com/NicolasMilliard/youtube-essentials"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a id="support" href="https://ko-fi.com/milliard" target="_blank" rel="noopener noreferrer">
+          <span data-text="support">Support the project</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <footer>
+          <bdi>YouTube Essentials · v<span id="version"> </span> </bdi>
+        </footer>
       </section>
     </main>
-
     <script src="./popup.js"></script>
   </body>
 </html>

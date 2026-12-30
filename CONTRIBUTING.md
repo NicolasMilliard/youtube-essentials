@@ -75,6 +75,10 @@ Search existing issues before opening a new one. Use the bug report or feature r
 
 For suspected security vulnerabilities, follow [SECURITY.md](SECURITY.md).
 
+## Store releases
+
+The project maintainer decides when to release and publishes updates to the official Chrome Web Store and Firefox Add-ons listings.
+
 ## License
 
 Contributions are provided under the project's [MIT license](LICENSE.md).

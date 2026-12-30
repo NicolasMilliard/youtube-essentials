@@ -6,6 +6,7 @@ const ATTRIBUTES = {
   allowShortsOnChannels: 'data-youtube-essentials-allow-shorts-on-channels',
   hidePlayables: 'data-youtube-essentials-hide-playables',
   hideYtFeatured: 'data-youtube-essentials-hide-yt-featured',
+  hideShoppingCards: 'data-youtube-essentials-hide-shopping-cards',
   quietWatch: 'data-youtube-essentials-quiet-watch',
 } as const;
 
@@ -33,6 +34,7 @@ async function init(): Promise<void> {
 
   applySetting(ATTRIBUTES.hidePlayables, settings.hidePlayables);
   applySetting(ATTRIBUTES.hideYtFeatured, settings.hideYtFeatured);
+  applySetting(ATTRIBUTES.hideShoppingCards, settings.hideShoppingCards);
   applySetting(ATTRIBUTES.quietWatch, settings.quietWatch);
 
   startShortsFilterObserver();
@@ -65,6 +67,12 @@ extensionStorage.onChanged.addListener((changes, areaName) => {
 
   if (typeof hideYtFeatured === 'boolean') {
     applySetting(ATTRIBUTES.hideYtFeatured, hideYtFeatured);
+  }
+
+  const hideShoppingCards = changes.hideShoppingCards?.newValue;
+
+  if (typeof hideShoppingCards === 'boolean') {
+    applySetting(ATTRIBUTES.hideShoppingCards, hideShoppingCards);
   }
 
   const quietWatch = changes.quietWatch?.newValue;
