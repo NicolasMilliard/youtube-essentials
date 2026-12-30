@@ -1,0 +1,222 @@
+{
+  "en": {
+    "navigation": {
+      "title": "Start with your subscriptions",
+      "caption": "Open YouTube on your subscriptions. Choose what appears on Home."
+    },
+    "quiet": {
+      "title": "YouTube, minus the noise",
+      "caption": "Quiet watch hides the recommendations beside your video."
+    },
+    "shorts": {
+      "title": "Shorts, only on channels",
+      "caption": "Hide Shorts in search. Find them on the channels you choose."
+    },
+    "search": "Search",
+    "subscriptions": "Subscriptions",
+    "home": "Home",
+    "videos": "Videos",
+    "shortsTab": "Shorts",
+    "mountain": "Alone in the Alps",
+    "tokyo": "Tokyo after dark",
+    "watchTitle": "Alone in the Alps"
+  },
+  "fr": {
+    "navigation": {
+      "title": "Vos abonnements en premier",
+      "caption": "Ouvrez YouTube sur vos chaînes. Choisissez aussi ce qui apparaît sur l’accueil."
+    },
+    "quiet": {
+      "title": "YouTube, sans le bruit",
+      "caption": "Avec Quiet watch, les recommandations à côté de la vidéo disparaissent."
+    },
+    "shorts": {
+      "title": "Les Shorts, seulement sur les chaînes",
+      "caption": "Masquez-les dans la recherche. Retrouvez-les sur les chaînes de votre choix."
+    },
+    "search": "Rechercher",
+    "subscriptions": "Abonnements",
+    "home": "Accueil",
+    "videos": "Vidéos",
+    "shortsTab": "Shorts",
+    "mountain": "Traversée des Alpes",
+    "tokyo": "Tokyo sous la pluie",
+    "watchTitle": "Seul dans les Alpes"
+  },
+  "ar": {
+    "navigation": {
+      "title": "ابدأ باشتراكاتك",
+      "caption": "افتح YouTube على صفحة اشتراكاتك. واختر ما يظهر في الصفحة الرئيسية."
+    },
+    "quiet": {
+      "title": "شاهد YouTube بلا مشتّتات",
+      "caption": "يخفي Quiet watch اقتراحات الفيديو التي تظهر بجانب المشغّل."
+    },
+    "shorts": {
+      "title": "فيديوهات Shorts على القنوات فقط",
+      "caption": "أخفِها من نتائج البحث وشاهدها على صفحات القنوات التي تختارها."
+    },
+    "search": "بحث",
+    "subscriptions": "الاشتراكات",
+    "home": "الرئيسية",
+    "videos": "الفيديوهات",
+    "shortsTab": "Shorts",
+    "mountain": "عبور جبال الألب",
+    "tokyo": "طوكيو تحت المطر",
+    "watchTitle": "وحيدًا في جبال الألب"
+  },
+  "ja": {
+    "navigation": {
+      "title": "「登録チャンネル」からスタート",
+      "caption": "YouTubeを開くと、登録チャンネルへ。ホームに表示する内容も選べます。"
+    },
+    "quiet": {
+      "title": "YouTubeを、シンプルに",
+      "caption": "Quiet watchをオンにすると、動画の横のおすすめが消えます。"
+    },
+    "shorts": {
+      "title": "ショートはチャンネルページだけに",
+      "caption": "検索結果では非表示に。見たいときはチャンネルページから。"
+    },
+    "search": "検索",
+    "subscriptions": "登録チャンネル",
+    "home": "ホーム",
+    "videos": "動画",
+    "shortsTab": "ショート",
+    "mountain": "冬のアルプスを越えて",
+    "tokyo": "雨の夜、東京を歩く",
+    "watchTitle": "ひとりで越える冬のアルプス"
+  },
+  "nl": {
+    "navigation": {
+      "title": "Begin bij je abonnementen",
+      "caption": "Open YouTube bij je abonnementen. Kies wat je op de homepage ziet."
+    },
+    "quiet": {
+      "title": "YouTube zonder afleiding",
+      "caption": "Met Quiet watch verdwijnen de aanbevelingen naast je video."
+    },
+    "shorts": {
+      "title": "Shorts, alleen op kanalen",
+      "caption": "Verberg Shorts in zoekresultaten. Bekijk ze op de kanalen die je kiest."
+    },
+    "search": "Zoeken",
+    "subscriptions": "Abonnementen",
+    "home": "Home",
+    "videos": "Video’s",
+    "shortsTab": "Shorts",
+    "mountain": "Alleen door de Alpen",
+    "tokyo": "Tokio in de regen",
+    "watchTitle": "Alleen door de Alpen"
+  },
+  "ro": {
+    "navigation": {
+      "title": "Începe cu abonamentele tale",
+      "caption": "Deschide YouTube direct la abonamente. Alege ce apare pe pagina principală."
+    },
+    "quiet": {
+      "title": "YouTube fără distrageri",
+      "caption": "Quiet watch ascunde recomandările de lângă videoclip."
+    },
+    "shorts": {
+      "title": "Shorts, doar pe canale",
+      "caption": "Ascunde clipurile Shorts din căutări. Le poți vedea pe canalele dorite."
+    },
+    "search": "Caută",
+    "subscriptions": "Abonamente",
+    "home": "Acasă",
+    "videos": "Videoclipuri",
+    "shortsTab": "Shorts",
+    "mountain": "Singur în Alpi",
+    "tokyo": "Tokyo după lăsarea întunericului",
+    "watchTitle": "Singur în Alpi"
+  },
+  "pt-PT": {
+    "navigation": {
+      "title": "Comece pelas suas subscrições",
+      "caption": "Abra o YouTube nas suas subscrições. Escolha o que aparece na página inicial."
+    },
+    "quiet": {
+      "title": "YouTube sem distrações",
+      "caption": "O Quiet watch oculta as recomendações ao lado do vídeo."
+    },
+    "shorts": {
+      "title": "Shorts, só nos canais",
+      "caption": "Oculte os Shorts na pesquisa. Veja-os nos canais que escolher."
+    },
+    "search": "Pesquisar",
+    "subscriptions": "Subscrições",
+    "home": "Início",
+    "videos": "Vídeos",
+    "shortsTab": "Shorts",
+    "mountain": "A sós nos Alpes",
+    "tokyo": "Tóquio à noite",
+    "watchTitle": "A sós nos Alpes"
+  },
+  "fi": {
+    "navigation": {
+      "title": "Aloita tilauksistasi",
+      "caption": "Avaa YouTube suoraan tilauksiisi. Valitse, mitä etusivulla näkyy."
+    },
+    "quiet": {
+      "title": "YouTube ilman häiriöitä",
+      "caption": "Quiet watch piilottaa videon vieressä näkyvät suositukset."
+    },
+    "shorts": {
+      "title": "Shortsit vain kanavasivuilla",
+      "caption": "Piilota Shortsit hakutuloksista. Katso niitä haluamillasi kanavilla."
+    },
+    "search": "Hae",
+    "subscriptions": "Tilaukset",
+    "home": "Etusivu",
+    "videos": "Videot",
+    "shortsTab": "Shortsit",
+    "mountain": "Yksin Alppien yli talvella",
+    "tokyo": "Tokio pimeän tultua",
+    "watchTitle": "Yksin Alppien yli talvella"
+  },
+  "pl": {
+    "navigation": {
+      "title": "Zacznij od subskrypcji",
+      "caption": "Otwieraj YouTube na stronie subskrypcji. Wybierz, co widzisz na stronie głównej."
+    },
+    "quiet": {
+      "title": "YouTube bez rozpraszaczy",
+      "caption": "Quiet watch ukrywa polecane filmy obok odtwarzacza."
+    },
+    "shorts": {
+      "title": "Shorts tylko na kanałach",
+      "caption": "Ukryj Shorts w wynikach wyszukiwania. Oglądaj je na wybranych kanałach."
+    },
+    "search": "Szukaj",
+    "subscriptions": "Subskrypcje",
+    "home": "Główna",
+    "videos": "Filmy",
+    "shortsTab": "Shorts",
+    "mountain": "Samotnie przez Alpy",
+    "tokyo": "Tokio po zmroku",
+    "watchTitle": "Samotnie przez Alpy"
+  },
+  "ru": {
+    "navigation": {
+      "title": "Начните с подписок",
+      "caption": "Открывайте YouTube сразу на странице подписок. Выбирайте, что видеть на главной."
+    },
+    "quiet": {
+      "title": "YouTube без лишнего",
+      "caption": "Quiet watch скрывает рекомендации рядом с видео."
+    },
+    "shorts": {
+      "title": "Shorts только на каналах",
+      "caption": "Скройте Shorts в результатах поиска. Смотрите их на выбранных каналах."
+    },
+    "search": "Поиск",
+    "subscriptions": "Подписки",
+    "home": "Главная",
+    "videos": "Видео",
+    "shortsTab": "Shorts",
+    "mountain": "В одиночку через зимние Альпы",
+    "tokyo": "Токио после заката",
+    "watchTitle": "В одиночку через зимние Альпы"
+  }
+}

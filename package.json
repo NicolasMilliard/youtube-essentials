@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "check": "bun run format:check && bun run typecheck && bun run test && bun run build:all && bun run lint:firefox",
     "package:chrome": "bun run check && web-ext build --source-dir dist/chrome --artifacts-dir artifacts --filename youtube-essentials-chrome.zip --overwrite-dest",
-    "package:firefox": "bun run check && web-ext build --source-dir dist/firefox --artifacts-dir artifacts --filename youtube-essentials-firefox.zip --overwrite-dest"
+    "package:firefox": "bun run check && web-ext build --source-dir dist/firefox --artifacts-dir artifacts --filename youtube-essentials-firefox.zip --overwrite-dest",
+    "store:visuals": "bun run build:chrome && bun scripts/store-visuals/generate.mjs"
   },
   "devDependencies": {
     "@types/bun": "latest",
@@ -25,6 +26,7 @@
     "chrome-types": "^0.1.440",
     "esbuild": "^0.28.2",
     "google-auth-library": "11.3.1",
+    "playwright-core": "1.62.0",
     "prettier": "^3.9.6",
     "web-ext": "^10.8.0"
   },

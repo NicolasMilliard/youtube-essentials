@@ -1,6 +1,6 @@
 import chokidar from 'chokidar';
 import { build, context } from 'esbuild';
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -33,7 +33,12 @@ async function writeManifest(manifest) {
   await writeFile(join(outdir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
+const locales = await readdir('src/_locales');
 const staticFiles = [
+  ...locales.map((locale) => [
+    `src/_locales/${locale}/messages.json`,
+    `_locales/${locale}/messages.json`,
+  ]),
   ['src/popup/icons.svg', 'popup/icons.svg'],
   ['src/popup/popup.html', 'popup/popup.html'],
   ['src/popup/popup.css', 'popup/popup.css'],

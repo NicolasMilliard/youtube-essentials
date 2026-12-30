@@ -21,3 +21,9 @@ bun install --frozen-lockfile
 Both commands rebuild as you edit. Reload the extension and refresh YouTube to try your changes.
 
 See [Contributing](CONTRIBUTING.md) for testing and pull request guidelines.
+
+## Store artwork
+
+Run `bun run store:visuals` to build the Chrome extension and generate the localized store
+galleries. See [Store visuals](scripts/store-visuals/README.md) for browser setup, output
+locations and Firefox captions.
