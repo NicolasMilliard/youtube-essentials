@@ -1,6 +1,6 @@
 # Release notes
 
-## Coming soon
+## 1.2.0
 
 - The popup now follows your browser language, with ten languages available in Settings.
 - YouTube controls are grouped under Browsing and Watching. Use the gear to change the theme or language.
